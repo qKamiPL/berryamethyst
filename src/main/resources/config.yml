@@ -8,6 +8,11 @@ settings:
     efficiency: 5
     unbreaking: 3
     fortune: 3
+    particles:
+      enabled: true
+      ambient: true
+      ambient-count: 2
+      mining-count: 8
   tree-chopper:
     unbreakable: true
     efficiency: 5

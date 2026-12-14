@@ -36,6 +36,13 @@ public final class BerryAmethystPlugin extends JavaPlugin {
             }
         }, 20L, 20L);
 
+        // Subtle purple/magenta aura while the custom pickaxe is held.
+        getServer().getScheduler().runTaskTimer(this, () -> {
+            for (Player player : getServer().getOnlinePlayers()) {
+                listener.spawnPickaxeAura(player);
+            }
+        }, 5L, 5L);
+
         getLogger().info("BerryAmethyst 1.0.0 enabled.");
     }
 

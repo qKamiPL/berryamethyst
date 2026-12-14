@@ -55,7 +55,7 @@ public final class AmethystItems {
             addEnchant(meta, "unbreaking", plugin.getConfig().getInt(configPath + ".unbreaking", 3));
             addEnchant(meta, "fortune", plugin.getConfig().getInt(configPath + ".fortune", 3));
             addEnchant(meta, "mending", 1);
-            meta.setLore(lore("&7Automatyczne kopanie 3x3", "&8Nie musisz trzymać SHIFT."));
+            meta.setLore(lore("&7Automatyczne kopanie 3x3", "&dAmethyst particle effect"));
         } else {
             addEnchant(meta, "efficiency", plugin.getConfig().getInt(configPath + ".efficiency", 5));
             addEnchant(meta, "unbreaking", plugin.getConfig().getInt(configPath + ".unbreaking", 3));
@@ -131,7 +131,6 @@ public final class AmethystItems {
     }
 
     private String color(String input) {
-        String legacy = input.replaceAll("&#([A-Fa-f0-9]{6})", "§x§$1");
         // Convert hex strings to the section-code sequence expected by Bukkit.
         java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("&#([A-Fa-f0-9]{6})").matcher(input);
         StringBuffer out = new StringBuffer();

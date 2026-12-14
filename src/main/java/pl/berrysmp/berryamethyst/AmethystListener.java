@@ -69,6 +69,8 @@ public final class AmethystListener implements Listener {
         double z = Math.abs(direction.getZ());
         int radius = Math.max(1, Math.min(2, plugin.getConfig().getInt("settings.pickaxe.radius", 1)));
 
+        spawnMiningParticles(center.getLocation().add(0.5, 0.5, 0.5));
+
         for (int first = -radius; first <= radius; first++) {
             for (int second = -radius; second <= radius; second++) {
                 if (first == 0 && second == 0) continue;
@@ -83,7 +85,7 @@ public final class AmethystListener implements Listener {
                 }
 
                 if (!isMineable(target, tool)) continue;
-                breakExtraBlock(player, target, tool);
+                breakExtraBlock(player, target, tool, true);
             }
         }
     }
@@ -129,7 +131,7 @@ public final class AmethystListener implements Listener {
 
         for (Block log : treeLogs) {
             if (log.equals(origin)) continue;
-            breakExtraBlock(player, log, tool);
+            breakExtraBlock(player, log, tool, false);
         }
     }
 
@@ -139,17 +141,71 @@ public final class AmethystListener implements Listener {
                 || name.endsWith("_STEM") || name.endsWith("_HYPHAE");
     }
 
-    private void breakExtraBlock(Player player, Block block, ItemStack tool) {
+    private void breakExtraBlock(Player player, Block block, ItemStack tool, boolean pickaxeParticles) {
         if (block.isEmpty()) return;
         org.bukkit.event.block.BlockBreakEvent extra = new BlockBreakEvent(block, player);
         Bukkit.getPluginManager().callEvent(extra);
         if (extra.isCancelled()) return;
 
+        org.bukkit.Location particleLocation = block.getLocation().add(0.5, 0.5, 0.5);
         if (extra.isDropItems()) {
             block.breakNaturally(tool, true, extra.getExpToDrop() > 0);
         } else {
             block.setType(Material.AIR, false);
         }
+        if (pickaxeParticles && block.isEmpty()) {
+            spawnMiningParticles(particleLocation);
+        }
+    }
+
+    public void spawnPickaxeAura(Player player) {
+        if (!plugin.getConfig().getBoolean("settings.pickaxe.particles.enabled", true)
+                || !plugin.getConfig().getBoolean("settings.pickaxe.particles.ambient", true)) {
+            return;
+        }
+
+        ItemStack held = player.getInventory().getItemInMainHand();
+        if (!AmethystItems.PICKAXE.equals(items.getType(held)) || items.isExpired(held)) {
+            return;
+        }
+
+        org.bukkit.Location eye = player.getEyeLocation();
+        Vector direction = eye.getDirection().normalize();
+        Vector right = new Vector(-direction.getZ(), 0, direction.getX());
+        if (right.lengthSquared() < 0.0001) {
+            right = new Vector(1, 0, 0);
+        } else {
+            right.normalize();
+        }
+        Vector up = right.clone().crossProduct(direction).normalize();
+        org.bukkit.Location base = eye.clone().add(direction.clone().multiply(1.25));
+        int count = Math.max(1, Math.min(6,
+                plugin.getConfig().getInt("settings.pickaxe.particles.ambient-count", 2)));
+        java.util.concurrent.ThreadLocalRandom random = java.util.concurrent.ThreadLocalRandom.current();
+
+        for (int i = 0; i < count; i++) {
+            double side = random.nextDouble(-0.9, 0.9);
+            double vertical = random.nextDouble(-0.65, 0.65);
+            org.bukkit.Location point = base.clone()
+                    .add(right.clone().multiply(side))
+                    .add(up.clone().multiply(vertical));
+            player.spawnParticle(org.bukkit.Particle.WITCH, point, 1, 0.015, 0.015, 0.015, 0.0);
+            if (i % 2 == 0) {
+                player.spawnParticle(org.bukkit.Particle.PORTAL, point, 1, 0.025, 0.025, 0.025, 0.01);
+            }
+        }
+    }
+
+    private void spawnMiningParticles(org.bukkit.Location location) {
+        if (!plugin.getConfig().getBoolean("settings.pickaxe.particles.enabled", true)) {
+            return;
+        }
+        int count = Math.max(1, Math.min(24,
+                plugin.getConfig().getInt("settings.pickaxe.particles.mining-count", 8)));
+        location.getWorld().spawnParticle(org.bukkit.Particle.WITCH, location,
+                count, 0.28, 0.28, 0.28, 0.01);
+        location.getWorld().spawnParticle(org.bukkit.Particle.PORTAL, location,
+                Math.max(2, count / 2), 0.22, 0.22, 0.22, 0.08);
     }
 
     public void removeExpired(Player player) {
