@@ -1,0 +1,36 @@
+settings:
+  # Default item lifetime. Set to 0 to make items permanent.
+  default-item-lifetime-seconds: 86400
+  tree-chopper-max-logs: 250
+  pickaxe:
+    radius: 1
+    unbreakable: true
+    efficiency: 5
+    unbreaking: 3
+    fortune: 3
+  tree-chopper:
+    unbreakable: true
+    efficiency: 5
+    unbreaking: 3
+    mending: 1
+  shard-potion:
+    haste-level: 2
+    duration-seconds: 480
+    color: '#A855F7'
+
+messages:
+  prefix: '&8[&dBerryAmethyst&8] '
+  no-permission: '&cNie masz uprawnień do tej komendy.'
+  usage: '&cUżycie: &f{usage}'
+  player-not-found: '&cGracz &f{player} &cnie jest online.'
+  invalid-duration: '&cNieprawidłowy czas. Użyj np. 30m, 2h, 7d lub 0.'
+  unknown-item: '&cNieznany przedmiot. Dostępne: pickaxe, chopper.'
+  inventory-full: '&cGracz ma pełny ekwipunek.'
+  given: '&aDano &f{item} &agraczowi &f{player}&a. Ważność: &f{duration}'
+  expired: '&cTwój przedmiot Amethyst wygasł i został usunięty.'
+  reload: '&aKonfiguracja BerryAmethyst została przeładowana.'
+  help:
+    - '&d&lBerryAmethyst'
+    - '&7/amethysttool give <gracz> <pickaxe|chopper> [czas]'
+    - '&7/shardpotion give <gracz> [czas]'
+    - '&7/amethysttool reload'

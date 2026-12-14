@@ -1,0 +1,33 @@
+name: BerryAmethyst
+version: 1.0.0
+main: pl.berrysmp.berryamethyst.BerryAmethystPlugin
+api-version: '1.21.11'
+author: BerrySMP
+description: Special amethyst tools and Shard Potion for BerrySMP.
+
+commands:
+  berryamethyst:
+    description: Shows BerryAmethyst command help.
+    usage: /berryamethyst
+    aliases: [ba]
+  amethysttool:
+    description: Gives special amethyst tools.
+    usage: /amethysttool <give|reload>
+    aliases: [atool]
+  shardpotion:
+    description: Gives a Shard Potion.
+    usage: /shardpotion give <player> [duration]
+
+permissions:
+  berryamethyst.admin:
+    description: Grants all BerryAmethyst permissions.
+    default: op
+    children:
+      berryamethyst.give: true
+      berryamethyst.reload: true
+  berryamethyst.give:
+    description: Allows giving BerryAmethyst items.
+    default: op
+  berryamethyst.reload:
+    description: Allows reloading BerryAmethyst configuration.
+    default: op
